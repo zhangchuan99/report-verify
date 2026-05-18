@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报告在线查询 - PONY谱尼测试</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; background: #f5f5f5; color: #333; }
+
+  .header { background: #fff; padding: 12px 20px; display: flex; align-items: center; border-bottom: 2px solid #ea5504; }
+  .header img { height: 40px; }
+  .header .title { font-size: 18px; font-weight: bold; margin-left: 15px; color: #333; }
+
+  .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; overflow: hidden; }
+
+  .card-header { background: linear-gradient(135deg, #ea5504, #f47920); color: #fff; padding: 15px 20px; font-size: 18px; font-weight: bold; }
+
+  .card-body { padding: 20px; }
+
+  .info-row { display: flex; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { width: 120px; color: #888; flex-shrink: 0; }
+  .info-value { flex: 1; color: #333; font-weight: 500; }
+
+  .verify-badge { display: inline-block; background: #52c41a; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 13px; margin-left: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid #e8e8e8; padding: 10px 12px; text-align: center; }
+  th { background: #fafafa; color: #666; font-weight: 500; }
+  td { color: #333; }
+  .nd { color: #52c41a; font-weight: 500; }
+
+  .section-title { font-size: 16px; font-weight: bold; color: #333; margin: 15px 0 10px 0; padding-left: 10px; border-left: 3px solid #ea5504; }
+
+  .footer { text-align: center; color: #999; font-size: 12px; padding: 20px; }
+
+  .report-no { font-family: monospace; font-size: 16px; color: #ea5504; }
+
+  @media (max-width: 640px) {
+    .info-row { flex-direction: column; }
+    .info-label { width: auto; margin-bottom: 4px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg width="120" height="40" viewBox="0 0 200 60">
+    <rect x="5" y="10" width="50" height="40" rx="5" fill="#ea5504"/>
+    <text x="30" y="38" text-anchor="middle" fill="white" font-size="22" font-weight="bold">P</text>
+    <text x="65" y="38" fill="#333" font-size="20" font-weight="bold">PONY</text>
+    <text x="65" y="52" fill="#888" font-size="11">谱尼测试集团</text>
+  </svg>
+  <span class="title">报告在线查验</span>
+</div>
+
+<div class="container">
+
+  <!-- 验证状态 -->
+  <div class="card">
+    <div class="card-header">报告验证结果 <span class="verify-badge">✓ 验证通过</span></div>
+    <div class="card-body">
+      <div class="info-row">
+        <span class="info-label">报告编号</span>
+        <span class="info-value report-no">B3D123002B3D1D0O6116</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">查验时间</span>
+        <span class="info-value" id="checkTime">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基本信息 -->
+  <div class="card">
+    <div class="card-header">基本信息</div>
+    <div class="card-body">
+      <div class="info-row">
+        <span class="info-label">委托单位</span>
+        <span class="info-value">优利德（江苏）化工有限公司<br><small style="color:#888">UNID Jiangsu Chemical Co., Ltd.</small></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">单位地址</span>
+        <span class="info-value">江苏省镇江市新区松林山路81号</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">样品名称</span>
+        <span class="info-value">液体氢氧化钾 / Potassium hydroxide</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">样品型号</span>
+        <span class="info-value">20260518</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">样品状态</span>
+        <span class="info-value">无色透明液体 / Colorless transparent liquid</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">样品来源</span>
+        <span class="info-value">送样 / Send Sample</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">收样日期</span>
+        <span class="info-value">2026-05-06</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">检测周期</span>
+        <span class="info-value">2026-05-06 ～ 2026-05-18</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">签发日期</span>
+        <span class="info-value">2026-05-18</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">检测类型</span>
+        <span class="info-value">委托检测 / Commissioning Test</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">检测单位</span>
+        <span class="info-value">谱尼测试集团上海有限公司<br><small style="color:#888">Pony Testing Group Shanghai Co.,Ltd.</small></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">检测地址</span>
+        <span class="info-value">上海市松江区施园路288号</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RoHS检测结果 -->
+  <div class="card">
+    <div class="card-header">RoHS 检测结果</div>
+    <div class="card-body">
+      <div class="section-title">重金属</div>
+      <table>
+        <tr><th>检测项目</th><th>MDL</th><th>检测结果</th><th>RoHS限值</th><th>单位</th></tr>
+        <tr><td>铅 Pb</td><td>2</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+        <tr><td>镉 Cd</td><td>2</td><td class="nd">N.D.</td><td>100</td><td>mg/kg</td></tr>
+        <tr><td>汞 Hg</td><td>2</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+        <tr><td>六价铬 Cr(VI)</td><td>8</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+      </table>
+
+      <div class="section-title">多溴联苯 (PBBs)</div>
+      <table>
+        <tr><th>检测项目</th><th>MDL</th><th>检测结果</th><th>单位</th></tr>
+        <tr><td>一溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>二溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>三溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>四溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>五溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>六溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>七溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>八溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>九溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>十溴联苯</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr style="font-weight:bold; background:#fafafa;"><td>多溴联苯之和</td><td>-</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+      </table>
+
+      <div class="section-title">多溴二苯醚 (PBDEs)</div>
+      <table>
+        <tr><th>检测项目</th><th>MDL</th><th>检测结果</th><th>单位</th></tr>
+        <tr><td>一溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>二溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>三溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>四溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>五溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>六溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>七溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>八溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>九溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>十溴二苯醚</td><td>5</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr style="font-weight:bold; background:#fafafa;"><td>多溴二苯醚之和</td><td>-</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 邻苯二甲酸酯 -->
+  <div class="card">
+    <div class="card-header">邻苯二甲酸酯 (Phthalate) 检测结果</div>
+    <div class="card-body">
+      <table>
+        <tr><th>检测项目</th><th>CAS No.</th><th>MDL</th><th>检测结果</th><th>RoHS限值</th><th>单位</th></tr>
+        <tr><td>邻苯二甲酸二异丁酯 DIBP</td><td>84-69-5</td><td>30</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+        <tr><td>邻苯二甲酸二丁酯 DBP</td><td>84-74-2</td><td>30</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+        <tr><td>邻苯二甲酸丁基苄酯 BBP</td><td>85-68-7</td><td>30</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+        <tr><td>邻苯二甲酸二(2-乙基己基)酯 DEHP</td><td>117-81-7</td><td>30</td><td class="nd">N.D.</td><td>1000</td><td>mg/kg</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 卤素 -->
+  <div class="card">
+    <div class="card-header">卤素 (Halogen) 检测结果</div>
+    <div class="card-body">
+      <table>
+        <tr><th>检测项目</th><th>MDL</th><th>检测结果</th><th>单位</th></tr>
+        <tr><td>氟 F</td><td>50</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>氯 Cl</td><td>50</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>溴 Br</td><td>50</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+        <tr><td>碘 I</td><td>50</td><td class="nd">N.D.</td><td>mg/kg</td></tr>
+      </table>
+      <p style="margin-top:10px; color:#888; font-size:12px;">
+        备注：N.D. = 未检出 (Not Detected) &lt; MDL &nbsp;|&nbsp; mg/kg = ppm &nbsp;|&nbsp;
+        参考标准：RoHS 2011/65/EU & (EU)2015/863 附录II
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© 2026 PONY谱尼测试集团 | 客服热线：400-819-5688 | www.ponytest.com</p>
+  <p>本报告仅对送检样品检测结果负责</p>
+</div>
+
+<script>
+document.getElementById('checkTime').textContent = new Date().toLocaleString('zh-CN', {timeZone:'Asia/Shanghai'});
+</script>
+</body>
+</html>
